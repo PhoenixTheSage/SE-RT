@@ -113,6 +113,7 @@ public class Plugin : IPlugin
     public void LoadAssets(string folder) { lock (renderGate) assetFolder = folder; }
     public void Update()
     {
+        AnomalyConsumerDemand.Update(Config.Current.Enabled);
         if (disposed) return;
         lock (renderGate)
         {
@@ -217,6 +218,7 @@ public class Plugin : IPlugin
     }
     public void Dispose()
     {
+        AnomalyConsumerDemand.Release();
         Config.Current.PropertyChanged -= ConfigChanged;
         terminal?.Dispose();
         lock (renderGate) { disposed = true; host.Dispose(); backend?.Dispose(); backend = null; scene = null; Instance = null; }

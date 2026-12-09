@@ -1,5 +1,9 @@
 # SE-RT changelog
 
+## 1.1.1 — 2026-12-09
+
+- Declare Anomaly owned-product demand (velocity, depth, Hi-Z, history, reactive mask) while enabled and release it on disposal, so Anomaly can skip producers nobody needs; older Anomaly hosts keep their existing behavior.
+
 ## 1.1.0 — 2026-10-24
 
 - Add `SoftwareVulkan`: the software ray-tracing stack on Anomaly's Vulkan route, recorded into SE-Vulkan's tenant compute session. Vulkan selects it when hardware acceleration is off or the device lacks ray query.
