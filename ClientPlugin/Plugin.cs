@@ -222,7 +222,6 @@ public class Plugin : IPlugin
         Config.Current.PropertyChanged -= ConfigChanged;
         terminal?.Dispose();
         lock (renderGate) { disposed = true; host.Dispose(); backend?.Dispose(); backend = null; scene = null; Instance = null; }
-        SatelliteAssembly.Reset();
         ConfigStorage.FlushPending(true);
     }
     public void OpenConfigDialog() { settings.SetLayout<Simple>(); MyGuiSandbox.AddScreen(settings.Dialog); }
@@ -277,10 +276,9 @@ static class SoftwareBackend
     {
         if (!AnomalyRenderer.AllowDx11Device)
             return null;
-        string path = SatelliteAssembly.Find("SERT.Dx11.dll", typeof(SoftwareBackend).Assembly);
-        if (!File.Exists(path))
-            return null;
-        var type = SatelliteAssembly.Load(path, typeof(SoftwareBackend).Assembly).GetType("SERT.Rendering.SoftwareDx11");
+        // SoftwareDx11 shares this assembly and is reached only by reflection after
+        // AllowDx11Device, so Vulkan never JITs its SharpDX or VRage.Render11 code.
+        var type = typeof(SoftwareBackend).Assembly.GetType("SERT.Rendering.SoftwareDx11");
         return type == null ? null : (IRayTracingBackend)Activator.CreateInstance(type, host, assets, false);
     }
 }

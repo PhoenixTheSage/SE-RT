@@ -2,8 +2,6 @@ using System;
 using System.Runtime.CompilerServices;
 using SERT.Core;
 
-[assembly: InternalsVisibleTo("SERT.Dx11")]
-
 namespace SERT.Rendering;
 
 // Renderer adapters own acceleration and dispatch; transport and scene ABI stay independent of SE.
